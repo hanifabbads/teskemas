@@ -158,9 +158,10 @@ export function mountHeroScene(root) {
         // Cara Kerja: ukuran Figma (134 + 120 + 90 + 546) di layar 1024px, lalu merapat di layar yang lebih pendek.
         const wide = vw >= 1069, phone = vw < 735, nav = 102, titleH = nextItems[0].offsetHeight;
         let top, gap, panel, lift = 0;
-        // Daftar langkah hanya setinggi tiga langkah, di HP satu langkah. Jarak antar langkah dibuat sama supaya geserannya rata.
+        // Daftar langkah hanya setinggi tiga langkah di desktop, di mobile & tablet satu langkah. Jarak antar langkah dibuat sama supaya geserannya rata.
+        const one = !wide;
         const space = wide ? 28 : phone ? 12 : 16, slot = Math.max(...steps.map((el) => el.offsetHeight)) + space;
-        list.style.setProperty('--sh3', `${slot * (phone ? 1 : 3) - space}px`);
+        list.style.setProperty('--sh3', `${slot * (one ? 1 : 3) - space}px`);
         // Area pudar ada di luar tiga langkah, jadi teks yang sedang diam tetap jelas.
         list.style.setProperty('--fd', `${wide ? 40 : phone ? 16 : 24}px`);
         if (wide) {
@@ -184,7 +185,7 @@ export function mountHeroScene(root) {
         // Di layar pendek judul diberi waktu tampil dulu sebelum digantikan isinya.
         const titleAt = leave + vh * 0.92, rowAt = titleAt + vh * (lift ? 0.7 : 0.25), start = rowAt + vh * 0.3;
         scene.style.setProperty('--len', ((start + stepLen * steps.length) / vh + 1.15).toFixed(3));
-        layout = { vh, slot, one: phone, zoom, lift, heroLen, stepLen, leave, titleAt, rowAt, start, dx: vw / 2 - (b.left - h.left + b.width / 2), up: vh * 0.46 - notch };
+        layout = { vh, slot, one, zoom, lift, heroLen, stepLen, leave, titleAt, rowAt, start, dx: vw / 2 - (b.left - h.left + b.width / 2), up: vh * 0.46 - notch };
         anchors.forEach((el) => { const n = Number(el.dataset.anchor); el.style.top = `${Math.round(start + stepLen * (n ? n - 0.45 : 0.04))}px`; });
         return true;
       };

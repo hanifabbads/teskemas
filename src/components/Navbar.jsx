@@ -22,26 +22,17 @@ export default function Navbar({ onJumpCta }) {
     <header
       onClick={handleNavClick}
       style={{
-        position: 'sticky',
+        position: 'fixed',
         top: 0,
+        left: 0,
+        right: 0,
         zIndex: 10,
         paddingTop: '32px',
-        marginBottom: '-104px',
         pointerEvents: 'none',
       }}
     >
       <div className="wrap">
-        <div
-          style={{
-            pointerEvents: 'auto',
-            background: 'rgba(255,255,255,.94)',
-            backdropFilter: 'saturate(180%) blur(16px)',
-            WebkitBackdropFilter: 'saturate(180%) blur(16px)',
-            border: '1px solid #E9EAEB',
-            borderRadius: menuOpen ? '24px' : '1000px',
-            boxShadow: '0 8px 24px rgba(16,24,40,.06)',
-          }}
-        >
+        <div className="navcard" data-open={menuOpen ? 'true' : 'false'}>
           <nav
             aria-label="Navigasi utama"
             className="navrow"
@@ -106,59 +97,64 @@ export default function Navbar({ onJumpCta }) {
                 aria-controls="menu-hp"
                 aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
                 onClick={() => setMenuOpen((prev) => !prev)}
-                style={{
-                  width: '44px',
-                  height: '44px',
-                  placeItems: 'center',
-                  border: '1px solid #D5D7DA',
-                  borderRadius: '1000px',
-                  background: '#FFFFFF',
-                  color: '#181D27',
-                  cursor: 'pointer',
-                }}
               >
-                <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
-                  <path
-                    d="M3 6h14M3 10h14M3 14h14"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                  />
-                </svg>
+                <span className="menubars" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
               </button>
             </div>
           </nav>
 
-          {menuOpen && (
-            <div
-              id="menu-hp"
-              className="mobilemenu"
-              onKeyDown={(e) => {
-                if (e.key === 'Escape') closeMenu();
-              }}
-              style={{ gap: 0, padding: '0 24px 12px' }}
-            >
-              {NAV_LINKS.map((item) => (
-                <a
-                  key={item.href}
-                  className="navlink"
-                  href={item.href}
-                  onClick={closeMenu}
-                  style={{ fontSize: '16px', borderTop: '1px solid #F5F5F5' }}
-                >
-                  {item.label}
-                </a>
-              ))}
-              <div className="navduo">
-                <a className="btn btn-o" href="#daftar" onClick={closeMenu}>
-                  Daftar
-                </a>
-                <a className="btn btn-p" href="#daftar" onClick={closeMenu}>
-                  Masuk
-                </a>
+          <div
+            id="menu-hp"
+            className="mobilemenu-wrap"
+            data-open={menuOpen ? 'true' : 'false'}
+            aria-hidden={!menuOpen}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') closeMenu();
+            }}
+          >
+            <div className="mobilemenu-inner">
+              <div className="mobilemenu">
+                {NAV_LINKS.map((item, idx) => (
+                  <a
+                    key={item.href}
+                    className="navlink"
+                    href={item.href}
+                    onClick={closeMenu}
+                    tabIndex={menuOpen ? undefined : -1}
+                    style={{
+                      fontSize: '16px',
+                      borderTop: '1px solid #F5F5F5',
+                      '--md': `${0.06 + idx * 0.035}s`,
+                    }}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+                <div className="navduo" style={{ '--md': `${0.06 + NAV_LINKS.length * 0.035}s` }}>
+                  <a
+                    className="btn btn-o"
+                    href="#daftar"
+                    onClick={closeMenu}
+                    tabIndex={menuOpen ? undefined : -1}
+                  >
+                    Daftar
+                  </a>
+                  <a
+                    className="btn btn-p"
+                    href="#daftar"
+                    onClick={closeMenu}
+                    tabIndex={menuOpen ? undefined : -1}
+                  >
+                    Masuk
+                  </a>
+                </div>
               </div>
             </div>
-          )}
+          </div>
         </div>
       </div>
     </header>

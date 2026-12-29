@@ -85,10 +85,6 @@ export default function CtaFooterSection({ ctaRef, onOpenSim }) {
                 ))}
               </nav>
             </div>
-            <p style={{ fontSize: '13px', lineHeight: '20px', color: '#5D6068' }}>
-              TesKemas · Uji dulu, cetak kemudian. · Konsep bisnis &amp; prototipe interaktif
-              VibeIT 2026.
-            </p>
           </div>
         </div>
       </footer>
