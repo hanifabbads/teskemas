@@ -145,7 +145,8 @@ export function mountHeroScene(root) {
       // Ukur posisi diam sekali per perubahan ukuran layar, bukan di setiap frame.
       const measure = () => {
         const vh = root.ownerDocument.documentElement.clientHeight, vw = hero.clientWidth;
-        live = vh >= 520 && vh <= 1700 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const phoneVw = vw < 735;
+        live = vh >= (phoneVw ? 480 : 520) && vh <= 1700 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         scene.classList.toggle('live', live);
         lastKey = '';
         [...copy, ...nextItems, pouch, ...sides, dots, sky, row, list, ...steps, ...views].forEach((el) => { el.style.cssText = ''; });
@@ -160,21 +161,39 @@ export function mountHeroScene(root) {
         let top, gap, panel, lift = 0;
         // Daftar langkah hanya setinggi tiga langkah di desktop, di mobile & tablet satu langkah. Jarak antar langkah dibuat sama supaya geserannya rata.
         const one = !wide;
-        const space = wide ? 28 : phone ? 12 : 16, slot = Math.max(...steps.map((el) => el.offsetHeight)) + space;
+        const space = wide ? 28 : phone ? 8 : 16, slot = Math.max(...steps.map((el) => el.offsetHeight)) + space;
         list.style.setProperty('--sh3', `${slot * (one ? 1 : 3) - space}px`);
         // Area pudar ada di luar tiga langkah, jadi teks yang sedang diam tetap jelas.
-        list.style.setProperty('--fd', `${wide ? 40 : phone ? 16 : 24}px`);
+        list.style.setProperty('--fd', `${wide ? 40 : phone ? 12 : 24}px`);
         if (wide) {
           top = vh >= 1024 ? 134 + (vh - 1024) / 2 : Math.max(118, 134 - (1024 - vh) / 2);
           gap = Math.min(90, Math.max(32, vh - top - titleH - 400 - 24)); // jarak judul ke isi 90px selama panel masih muat
           panel = Math.min(546, vh - top - titleH - gap - 24);
           if (panel < 400) { panel = Math.min(546, vh - nav - 44); lift = top + titleH + gap - (nav + (vh - nav - panel) / 2); }
         } else {
-          const below = list.offsetHeight + 2 * parseFloat(getComputedStyle(list).marginTop) + (phone ? 24 : 32) + 20, cap = phone ? 520 : 546;
-          top = 118; gap = phone ? 56 : Math.min(90, Math.max(32, vh - top - titleH - below - cap));
-          panel = Math.min(cap, vh - top - titleH - gap - below);
-          if (panel < (phone ? 270 : 310)) { panel = Math.max(250, Math.min(cap, vh - nav - 12 - below)); lift = top + titleH + gap - nav - 12; }
-          else if (panel === cap) top += Math.min(40, (vh - top - titleH - gap - below - panel) / 2);
+          const mNav = phone ? 84 : nav;
+          const below = list.offsetHeight + 2 * parseFloat(getComputedStyle(list).marginTop) + (phone ? 20 : 32) + (phone ? 16 : 20), cap = phone ? 520 : 546;
+          if (phone) {
+            top = Math.max(92, Math.min(116, Math.round(vh * 0.14)));
+            gap = Math.min(36, Math.max(20, Math.round((vh - 580) * 0.08 + 20)));
+            panel = Math.min(cap, vh - top - titleH - gap - below);
+            if (panel < 320) {
+              gap = 18;
+              panel = Math.min(cap, vh - top - titleH - gap - below);
+            }
+            if (panel < 290) {
+              panel = Math.max(260, Math.min(cap, vh - mNav - 12 - below));
+              lift = top + titleH + gap - mNav - 12;
+            } else if (panel === cap) {
+              top += Math.min(36, (vh - top - titleH - gap - below - panel) / 2);
+            }
+          } else {
+            top = 118;
+            gap = Math.min(90, Math.max(32, vh - top - titleH - below - cap));
+            panel = Math.min(cap, vh - top - titleH - gap - below);
+            if (panel < 310) { panel = Math.max(250, Math.min(cap, vh - nav - 12 - below)); lift = top + titleH + gap - nav - 12; }
+            else if (panel === cap) top += Math.min(40, (vh - top - titleH - gap - below - panel) / 2);
+          }
         }
         next.style.setProperty('--t', `${top}px`); next.style.setProperty('--g', `${gap}px`); next.style.setProperty('--ph', `${panel}px`);
 
@@ -184,8 +203,9 @@ export function mountHeroScene(root) {
         // Judul lebih dulu, isinya menyusul 0,25 layar kemudian (kira-kira 0,6 detik pada kecepatan scroll biasa).
         // Di layar pendek judul diberi waktu tampil dulu sebelum digantikan isinya.
         const titleAt = leave + vh * 0.92, rowAt = titleAt + vh * (lift ? 0.7 : 0.25), start = rowAt + vh * 0.3;
+        scene.style.setProperty('--scene-vh', `${vh}px`);
         scene.style.setProperty('--len', ((start + stepLen * steps.length) / vh + 1.15).toFixed(3));
-        layout = { vh, slot, one, zoom, lift, heroLen, stepLen, leave, titleAt, rowAt, start, dx: vw / 2 - (b.left - h.left + b.width / 2), up: vh * 0.46 - notch };
+        layout = { vh, vw, slot, one, zoom, lift, heroLen, stepLen, leave, titleAt, rowAt, start, dx: vw / 2 - (b.left - h.left + b.width / 2), up: vh * 0.46 - notch };
         anchors.forEach((el) => { const n = Number(el.dataset.anchor); el.style.top = `${Math.round(start + stepLen * (n ? n - 0.45 : 0.04))}px`; });
         return true;
       };
@@ -251,22 +271,47 @@ export function mountHeroScene(root) {
       return { scene, measure, render, destroy, isLive: () => live };
     }
     if (!root) return () => {};
-    let hero = null, raf = 0, dirty = true;
+    let hero = null, raf = 0, dirty = true, lastW = 0, lastH = 0;
     const frame = () => {
       raf = 0;
       if (!hero || !hero.scene.isConnected) { if (hero) hero.destroy(); hero = createHeroScene(root); dirty = true; }
       if (!hero) return;
-      if (dirty) { hero.measure(); dirty = false; }
+      if (dirty) {
+        hero.measure();
+        lastW = root.ownerDocument.documentElement.clientWidth;
+        lastH = root.ownerDocument.documentElement.clientHeight;
+        dirty = false;
+      }
       if (!hero.isLive()) return;
       const box = hero.scene.getBoundingClientRect(), range = box.height - document.documentElement.clientHeight;
       hero.render(Math.min(range, Math.max(0, -box.top)));
     };
     const queue = () => { if (!raf) raf = requestAnimationFrame(frame); };
-    const resize = () => { dirty = true; queue(); };
-    window.addEventListener('scroll', queue, { passive: true }); window.addEventListener('resize', resize);
-    root.addEventListener('load', resize, true);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
-    stopScene = () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', queue); window.removeEventListener('resize', resize); root.removeEventListener('load', resize, true); if (hero) hero.destroy(); };
+    // Abaikan perubahan tinggi kecil akibat URL bar mobile yang muncul/hilang saat scroll agar posisi step tidak melompat.
+    const resize = () => {
+      const cw = root.ownerDocument.documentElement.clientWidth;
+      const ch = root.ownerDocument.documentElement.clientHeight;
+      if (lastW && cw === lastW && cw < 1069 && Math.abs(ch - lastH) < 160) {
+        queue();
+        return;
+      }
+      dirty = true;
+      queue();
+    };
+    const forceMeasure = () => { dirty = true; queue(); };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', resize);
+    window.addEventListener('orientationchange', forceMeasure);
+    root.addEventListener('load', forceMeasure, true);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(forceMeasure);
+    stopScene = () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('orientationchange', forceMeasure);
+      root.removeEventListener('load', forceMeasure, true);
+      if (hero) hero.destroy();
+    };
     frame();
   return stopScene;
 }
