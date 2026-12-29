@@ -1,0 +1,81 @@
+/* TesKemas Design System Tokens (from Figma design-system/*.zip) */
+:root {
+  /* Brand */
+  --brand-25: #feffff;
+  --brand-50: #e5f0fe;
+  --brand-100: #cbe0fd;
+  --brand-200: #98c1fb;
+  --brand-300: #66a3f8;
+  --brand-400: #3384f6;
+  --brand-500: #0065f4;
+  --brand-600: #0051c4;
+  --brand-700: #003d94;
+  --brand-800: #002a64;
+  --brand-900: #001634;
+  --brand-950: #000c1c;
+
+  /* Secondary Brand (Lime) */
+  --lime-50: #f2fae5;
+  --lime-500: #84cc16;
+  --lime-600: #6aa312;
+
+  /* Accent (Orange) */
+  --accent-50: #feeee4;
+  --accent-100: #fee1cd;
+  --accent-400: #fa8e44;
+  --accent-500: #f97316;
+  --accent-600: #c85c12;
+  --accent-700: #98460d;
+
+  /* Neutral (Light Mode) */
+  --bg-page: #fbfcff;
+  --bg-primary: #ffffff;
+  --bg-secondary: #fafafa;
+  --bg-tertiary: #f5f5f5;
+  --bg-quaternary: #e9eaeb;
+
+  --text-display: #0b0d12;
+  --text-primary: #181d27;
+  --text-secondary: #414651;
+  --text-tertiary: #535862;
+  --text-muted: #5d6068;
+  --text-subtle: #717680;
+  --text-quaternary: #a3a7ae;
+
+  --border-primary: #d5d7da;
+  --border-secondary: #e9eaeb;
+  --border-tertiary: #f5f5f5;
+
+  /* Semantic */
+  --success-bg: #e5fbe5;
+  --success-border: #98ee98;
+  --success-text: #006b00;
+  --success-solid: #008000;
+  --warning-bg: #fffaea;
+  --warning-border: #fedf88;
+  --warning-icon: #dc6903;
+  --warning-text: #b54707;
+  --warning-strong: #93370e;
+  --error-text: #b42318;
+
+  /* Typography */
+  --ff-display: "Inter", system-ui, -apple-system, sans-serif;
+  --ff-text: "Figtree", "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 16px;
+  --radius-3xl: 18px;
+  --radius-4xl: 20px;
+  --radius-5xl: 24px;
+  --radius-8xl: 32px;
+  --radius-9xl: 40px;
+  --radius-full: 1000px;
+
+  /* Container */
+  --container-max: 1440px;
+  --paragraph-max: 720px;
+}
