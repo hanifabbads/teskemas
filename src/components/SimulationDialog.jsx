@@ -273,7 +273,7 @@ const SimulationDialog = forwardRef(function SimulationDialog({ onJumpCta }, ref
       topStep >= 3 && !fresh
         ? 'Ada yang berubah. Kirim jawaban lagi untuk melihat hasil baru.'
         : 'Jawabanmu ikut dihitung di hasil akhir (29 contoh + 1 jawabanmu).',
-      'Simulasi: 29 jawaban contoh + aturan kata kunci di browser, bukan model AI.',
+      'Simulasi: 29 jawaban contoh. Seluruh jawaban yang terkumpul akan dirangkum oleh AI.',
       'Simulasi: 29 jawaban contoh + 1 jawabanmu. Bukan penilaian atas desain sungguhan.',
     ][step - 1];
 
@@ -771,7 +771,7 @@ const SimulationDialog = forwardRef(function SimulationDialog({ onJumpCta }, ref
                 </div>
 
                 <div className="simai">
-                  <h4>Ringkasan Otomatis</h4>
+                  <h4>Ringkasan AI</h4>
                   <dl>
                     {step4Data.points.map((p) => (
                       <div key={p.k}>

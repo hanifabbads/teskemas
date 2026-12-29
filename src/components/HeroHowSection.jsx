@@ -56,7 +56,7 @@ export default function HeroHowSection({ onOpenSim }) {
           </h1>
           <p className="hdesc" data-copy="desc">
             TesKemas membantu UMKM menguji desain kemasan <br className="hbr" />
-            melalui penilaian konsumen dan analisis terstruktur.
+            melalui penilaian konsumen dan analisis AI.
           </p>
           <div className="hcta" data-copy="cta">
             <button
