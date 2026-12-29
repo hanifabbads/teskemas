@@ -449,7 +449,7 @@ export default function AboutSection({ onToCta }) {
         </div>
       </div>
 
-      <div id="untuk-siapa" style={{ scrollMarginTop: '130px', marginTop: '110px' }}>
+      <div id="untuk-siapa" className="about-roles">
         <div className="wrap" style={{ display: 'grid', gap: '32px' }}>
           <h2 id="siapa-title" className="stitle" style={{ marginBottom: '24px', textAlign: 'center' }}>
             Untuk Siapa <span style={{ color: '#0065F4' }}>TesKemas</span> Dibuat?

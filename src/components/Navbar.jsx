@@ -19,51 +19,19 @@ export default function Navbar({ onJumpCta }) {
   };
 
   return (
-    <header
-      onClick={handleNavClick}
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 10,
-        paddingTop: '32px',
-        pointerEvents: 'none',
-      }}
-    >
+    <header className="site-header" onClick={handleNavClick}>
       <div className="wrap">
         <div className="navcard" data-open={menuOpen ? 'true' : 'false'}>
           <nav
             aria-label="Navigasi utama"
             className="navrow"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '16px',
-              minHeight: '70px',
-              padding: '12px',
-            }}
           >
-            <a
-              href="#top"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                minHeight: '44px',
-                padding: '0 20px',
-                justifySelf: 'start',
-                textDecoration: 'none',
-                font: '600 24px/32px var(--ff-display)',
-                color: '#0B0D12',
-              }}
-            >
+            <a href="#top" className="navlogo">
               <img
                 src={ASSETS.logo}
                 alt="TesKemas"
                 width="138"
                 height="32"
-                style={{ display: 'block', width: '138px', height: '32px' }}
               />
             </a>
 
@@ -99,7 +67,6 @@ export default function Navbar({ onJumpCta }) {
                 onClick={() => setMenuOpen((prev) => !prev)}
               >
                 <span className="menubars" aria-hidden="true">
-                  <i />
                   <i />
                   <i />
                 </span>

@@ -80,7 +80,7 @@ export function createReveal(root, landed) {
     let next = 0;
     const observer = new IntersectionObserver((entries) => {
       const now = performance.now();
-      entries.filter((e) => e.isIntersecting).forEach(({ target }) => {
+      entries.filter((e) => e.isIntersecting || e.boundingClientRect.top < 0).forEach(({ target }) => {
         observer.unobserve(target);
         next = Math.max(now, Math.min(next, now + MAX_DELAY));
         // Kemasan hero hanya memudar: posisinya sedang diukur oleh HeroScene.
@@ -89,7 +89,12 @@ export function createReveal(root, landed) {
         target.classList.remove('rvw');
         next += STEP;
       });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    items.forEach((el) => { el.classList.add('rvw'); observer.observe(el); });
+    }, { threshold: 0.01, rootMargin: '0px 0px -2% 0px' });
+    items.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom < 0) return; // elemen di atas viewport tidak boleh terjebak tersembunyi
+      el.classList.add('rvw');
+      observer.observe(el);
+    });
     return () => { observer.disconnect(); running.forEach((a) => a.cancel()); items.forEach((el) => el.classList.remove('rvw')); };
 }
