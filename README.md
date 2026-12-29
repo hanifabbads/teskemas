@@ -1,4 +1,4 @@
-# TesKemas — Uji dulu, cetak kemudian.
+# TesKemas
 
 Landing page interaktif dan prototipe konsep **TesKemas** untuk **VibeIT 2026**.
 
